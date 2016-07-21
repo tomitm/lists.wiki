@@ -25,6 +25,8 @@ Rollup is a great light-weight bundling tool which I've found really handy for t
 2. Run build with watch parameter
   - `npm run build -- --watch`
 
+You'll also need to open `chrome://extensions` and reload the extension in there every time you make a change.
+
 ### Configuration (`config.json`)
 Currently the only use for this is error reporting, used in production builds. `raven` is the server configuration and `ids` is a url whitelist of what to report. The below is the minimal setup to get a local working working.
 
