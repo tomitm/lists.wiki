@@ -20,15 +20,15 @@ _Prerequisites: You're going to need Chrome, git, node, and npm installed._ 🎈
 ### Watching
 Rollup is a great light-weight bundling tool which I've found really handy for this project. It's still in early stages, and it only recently gained watch support.
 
-1. Install Rollup's watch module
+1. Install Rollup's watch module globally
   - `npm install -g rollup-watch`
-2. Run build with watch param
+2. Run build with watch parameter
   - `npm run build -- --watch`
 
 ### Configuration (`config.json`)
 Currently the only use for this is error reporting, used in production builds. `raven` is the server configuration and `ids` is a url whitelist of what to report. The below is the minimal setup to get a local working working.
 
-_Note: Ideally this shouldn't be required for a dev build to succeed, so I've opened #6 to resolve that._
+_Note: Ideally this shouldn't be required for a dev build to succeed, so I've opened [#6](https://github.com/tomitm/lists/issues/6) to resolve that._
 
 ```json
 {
@@ -40,4 +40,6 @@ _Note: Ideally this shouldn't be required for a dev build to succeed, so I've op
 ***
 
 ### I'm not a developer and none of this makes sense to me
-👋 No worries! There's no need for you to do any of this to use this extension. Just pop over to the [Chrome Webstore](https://chrome.google.com/webstore/detail/twitter-lists-redux/kcincllgjifchjihkklkcfdniofcjahb), hit Install, and you're set!
+👋 No worries! There's no need for you to do any of this to use this extension.
+
+Just pop over to the [Chrome Web Store](https://chrome.google.com/webstore/detail/twitter-lists-redux/kcincllgjifchjihkklkcfdniofcjahb), hit _Add to Chrome_, and you're set!
