@@ -7,7 +7,7 @@
 2. Install dependencies 💃
   - `npm install`
 3. Build 🔨
-  - dev: `npm run dev`
+  - dev: `npm start`
   - prod: `npm run prod`
 4. Load extension to Chrome 🎉
   1. Navigate to `chrome://extensions`
@@ -16,20 +16,28 @@
   4. Select the `app` directory from the git directory
 
 ### Watching
-Rollup is a great light-weight bundling tool which I've found really handy for this project. It's still in early stages, and it only recently gained watch support.
+Running `npm start` will watch for changes and automatically compile when it detects one.
 
-1. Install Rollup's watch module globally
-  - `npm install -g rollup-watch`
-2. Run build with watch parameter
-  - `npm run dev -- --watch`
-
-You'll also need to open `chrome://extensions` and reload the extension in there every time you make a change.
+You'll also need to open `chrome://extensions` and reload the extension in there every time you make a change, since Chrome isn't aware of changes.
 
 ### Configuration
 > _Note: This isn't required for development, only production builds._
 
-Currently the only use for this is error reporting, used in production builds. `RAVEN_DSN` is the error reporting server URL and `CHROME_WEBSTORE_ID` is used in a regex to whitelist reported errors. These values are directly replaced in source, so strings will need to be double quoted.
+There's a couple of environment variables necessary for configuring error reporting during runtime, and also uploading the output to Sentry and Chrome Webstore at build time when a release is tagged.
 
+The following are required for `npm run prod`
+- `NODE_ENV`
+- `RAVEN_DSN`
+- `EXTENSION_ID`
+
+The following are required for `npm run release`
+- `SENTRY_BASE`
+- `SENTRY_ORG`
+- `SENTRY_PROJECT`
+- `SENTRY_API_KEY`
+
+> #### Prior to `v3.1.0`
+Currently the only use for this is error reporting, used in production builds. `RAVEN_DSN` is the error reporting server URL and `CHROME_WEBSTORE_ID` is used in a regex to whitelist reported errors. These values are directly replaced in source, so strings will need to be double quoted.
 ```json
 {
   "RAVEN_DSN": "'...'",
